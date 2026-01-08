@@ -48,3 +48,5 @@ build/
 Server/Model/models/resnet18.pth
 
 .Data
+
+.history
