@@ -1,0 +1,529 @@
+.harvest-optimization-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+  }
+  
+  .harvest-optimization-container h2 {
+    color: #2c3e50;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+  }
+  
+  .harvest-optimization-container h3 {
+    color: #3498db;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+  }
+  
+  .harvest-optimization-container h4 {
+    color: #2c3e50;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+  
+  .harvest-optimization-container h5 {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+    color: #7f8c8d;
+  }
+  
+  /* Input Form Section */
+  .harvest-input-section {
+    margin-bottom: 20px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+  }
+  
+  .harvest-form {
+    margin-top: 15px;
+  }
+  
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .form-group {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #2c3e50;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+  
+  .form-group input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+  
+  .analyze-btn, .analyze-image-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
+  
+  .analyze-btn:hover, .analyze-image-btn:hover {
+    background-color: #2980b9;
+  }
+  
+  .analyze-btn:disabled, .analyze-image-btn:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+  }
+  
+  /* Image Analysis Section */
+  .image-analysis-section {
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: #eef2f7;
+    border-radius: 6px;
+  }
+  
+  .image-analysis-results {
+    margin-top: 15px;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .analysis-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .analysis-item {
+    flex: 1;
+    min-width: 180px;
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+  }
+  
+  .analysis-item .label {
+    display: block;
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+  }
+  
+  .analysis-item .value {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1.1rem;
+  }
+  
+  .detected-indicators ul {
+    margin: 5px 0 0 0;
+    padding-left: 20px;
+    color: #7f8c8d;
+  }
+  
+  /* Maturity Results Section */
+  .maturity-results-section {
+    margin-bottom: 20px;
+    background-color: #f0f7ff;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+  }
+  
+  .maturity-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .maturity-badge {
+    background-color: #3498db;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: capitalize;
+  }
+  
+  .days-to-harvest {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .days-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    line-height: 1;
+  }
+  
+  .days-label {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+  }
+  
+  .harvest-window {
+    margin-bottom: 15px;
+  }
+  
+  .window-dates {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 20px 0;
+  }
+  
+  .window-dates::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #e0e0e0;
+    z-index: 0;
+  }
+  
+  .window-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    background-color: #f0f7ff;
+    padding: 0 10px;
+  }
+  
+  .date-label {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+  }
+  
+  .date-value {
+    font-weight: 500;
+    color: #2c3e50;
+  }
+  
+  .window-date.optimal .date-value {
+    font-weight: 700;
+    color: #27ae60;
+  }
+  
+  .recommendations-box {
+    background-color: white;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .recommendations-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #2c3e50;
+  }
+  
+  .recommendations-list li {
+    margin-bottom: 5px;
+  }
+  
+  /* Harvest Readiness Section */
+  .harvest-readiness-section {
+    margin-bottom: 20px;
+    background-color: #f0fff7;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #27ae60;
+  }
+  
+  .readiness-score-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  
+  .readiness-score {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    text-align: center;
+  }
+  
+  .circular-chart {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .circle-bg {
+    fill: none;
+    stroke: #eee;
+    stroke-width: 3.8;
+  }
+  
+  .circle {
+    fill: none;
+    stroke-width: 3.8;
+    stroke-linecap: round;
+    stroke: #27ae60;
+    animation: progress 1s ease-out forwards;
+  }
+  
+  @keyframes progress {
+    0% {
+      stroke-dasharray: 0 100;
+    }
+  }
+  
+  .score-text {
+    font-family: Arial, sans-serif;
+    font-size: 0.5em;
+    fill: #2c3e50;
+    font-weight: bold;
+  }
+  
+  .readiness-level {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-weight: 500;
+    color: #2c3e50;
+  }
+  
+  .optimal-days-section {
+    margin-top: 20px;
+  }
+  
+  .optimal-days-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .harvest-day-card {
+    flex: 1;
+    min-width: 250px;
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .optimal-day {
+    background-color: #d4edda;
+    border-left: 4px solid #28a745;
+  }
+  
+  .acceptable-day {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+  }
+  
+  .poor-day {
+    background-color: #f8d7da;
+    border-left: 4px solid #dc3545;
+  }
+  
+  .day-date {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2c3e50;
+  }
+  
+  .day-weather {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  
+  .weather-description {
+    color: #7f8c8d;
+  }
+  
+  .precipitation {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .precip-icon {
+    font-size: 1rem;
+    color: #3498db;
+  }
+  
+  .day-score {
+    margin-bottom: 10px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  
+  .score-optimal {
+    background-color: #d4edda;
+    color: #28a745;
+  }
+  
+  .score-acceptable {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+  
+  .score-poor {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+  
+  .day-recommendations {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.85rem;
+    color: #2c3e50;
+  }
+  
+  .day-recommendations li {
+    margin-bottom: 5px;
+  }
+  
+  .weather-recommendations {
+    margin-top: 20px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .weather-recommendations ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #2c3e50;
+  }
+  
+  /* Harvest Parameters Section */
+  .harvest-parameters-section {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+  }
+  
+  .parameter-card {
+    background-color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .parameter-card h4 {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    color: #2c3e50;
+    font-size: 1rem;
+  }
+  
+  .parameter-card p {
+    margin: 5px 0;
+    color: #2c3e50;
+  }
+  
+  .parameters-expandable details {
+    background-color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .parameters-expandable summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: #2c3e50;
+    padding: 5px 0;
+  }
+  
+  .parameters-expandable details[open] summary {
+    margin-bottom: 10px;
+  }
+  
+  .parameters-expandable ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #7f8c8d;
+  }
+  
+  .parameters-expandable li {
+    margin-bottom: 5px;
+  }
+  
+  /* Loading and Error States */
+  .harvest-loading, .harvest-error {
+    padding: 20px;
+    text-align: center;
+    color: #7f8c8d;
+  }
+  
+  .harvest-error {
+    color: #e74c3c;
+  }
+  
+  /* Responsive design */
+  @media (max-width: 768px) {
+    .form-row {
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .optimal-days-list {
+      flex-direction: column;
+    }
+    
+    .window-dates {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 0;
+    }
+    
+    .window-dates::after {
+      display: none;
+    }
+    
+    .window-date {
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+      background-color: transparent;
+      padding: 5px 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+  }

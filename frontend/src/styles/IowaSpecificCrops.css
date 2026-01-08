@@ -1,0 +1,414 @@
+/* src/styles/IowaSpecificCrops.css */
+/*----------------------------------------
+   Enhanced Iowa Specific Crops Dashboard
+   Scoped to Iowa Crops Page Only
+-----------------------------------------*/
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap');
+
+:root {
+  /* Color Palette */
+  --clr-primary: #2c3e50;
+  --clr-secondary: #3498db;
+  --clr-accent: #f39c12;
+  --clr-bg: #f0f4f8;
+  --clr-card-bg: rgba(255, 255, 255, 0.7);
+  --clr-text: #2c3e50;
+  --clr-text-light: #7f8c8d;
+  --radius: 16px;
+  --shadow-small: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-large: 0 12px 24px rgba(0,0,0,0.15);
+  --transition: 0.3s ease-in-out;
+}
+
+/* Container & Layout */
+.iowa-crops-container {
+  overflow: hidden;
+}
+.iowa-crops-content-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* Hero Section (Parallax + Gradient) */
+.iowa-crops-hero-section {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  background: linear-gradient(135deg, var(--clr-secondary), var(--clr-primary));
+  background-size: 200% 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: gradientMove 20s ease infinite;
+  background-attachment: fixed;
+}
+@keyframes gradientMove {
+  0%   { background-position: 0% 50% }
+  50%  { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+.iowa-crops-hero-section::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 100%; height: 80px;
+  background: var(--clr-bg);
+  clip-path: ellipse(75% 100% at 50% 0);
+}
+.iowa-crops-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(44,62,80,0.6);
+}
+.iowa-crops-hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+.iowa-crops-hero-content h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  margin: 0;
+}
+.iowa-crops-hero-content p {
+  margin-top: 1rem;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: #ecf0f1;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+/* Search & Filter */
+.iowa-crops-search-filter-section {
+  margin: 3rem 0;
+}
+.iowa-crops-search-bar {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+.iowa-crops-search-input {
+  width: 100%;
+  padding: 0.9rem 1.2rem 0.9rem 3.5rem;
+  border: 2px solid var(--clr-secondary);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  backdrop-filter: blur(4px);
+  background: var(--clr-card-bg);
+}
+.iowa-crops-search-input:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 4px rgba(243,156,18,0.2);
+}
+.iowa-crops-search-icon {
+  position: absolute;
+  top: 50%; left: 1rem;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: var(--clr-text-light);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: translateY(-50%) scale(1) }
+  50%     { transform: translateY(-50%) scale(1.2) }
+}
+.iowa-crops-category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+.iowa-crops-category-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--clr-text);
+  background: var(--clr-card-bg);
+  border: 2px solid var(--clr-secondary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+  backdrop-filter: blur(4px);
+}
+.iowa-crops-category-btn.active {
+  background: var(--clr-secondary);
+  color: #fff;
+  border-color: var(--clr-secondary);
+  box-shadow: var(--shadow-small);
+}
+.iowa-crops-category-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-small);
+}
+.iowa-crops-category-icon {
+  font-size: 1rem;
+}
+
+/* Crop Cards Grid */
+.iowa-crops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+  gap: 2rem;
+  perspective: 800px;
+}
+.iowa-crops-card {
+  position: relative;
+  background: var(--clr-card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-small);
+  transform-style: preserve-3d;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.iowa-crops-card:hover {
+  transform: rotateX(6deg) rotateY(-6deg) translateY(-8px);
+  box-shadow: var(--shadow-large);
+}
+.iowa-crops-icon-container {
+  padding: 2rem 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--clr-secondary), var(--clr-primary));
+}
+.iowa-crops-icon {
+  font-size: 3.5rem;
+  transition: transform var(--transition);
+}
+.iowa-crops-card:hover .iowa-crops-icon {
+  transform: scale(1.4) rotate(15deg);
+}
+.iowa-crops-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.iowa-crops-content h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem;
+  margin: 0 0 0.5rem;
+}
+.iowa-crops-description {
+  flex: 1;
+  color: var(--clr-text-light);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.iowa-crops-detail-item {
+  margin-bottom: 1rem;
+}
+.iowa-crops-detail-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+.iowa-crops-detail-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.iowa-crops-tag {
+  font-size: 0.8rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #eef2f6;
+  color: var(--clr-text-light);
+  transition: var(--transition);
+}
+.iowa-crops-tag-more {
+  background: #eaf4fb;
+  color: var(--clr-secondary);
+}
+.iowa-crops-tag-disease {
+  background: #ffece6;
+  color: var(--clr-accent);
+}
+.iowa-crops-action {
+  text-align: center;
+  margin-top: 1rem;
+}
+.iowa-crops-action-btn {
+  display: inline-block;
+  padding: 0.6rem 1.6rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--clr-secondary), var(--clr-primary));
+  color: #fff;
+  transition: var(--transition);
+}
+.iowa-crops-card:hover .iowa-crops-action-btn {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: var(--shadow-small);
+}
+
+/* Badges */
+.iowa-crops-featured-badge,
+.iowa-crops-coming-soon-badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.iowa-crops-featured-badge {
+  background: var(--clr-accent);
+  color: #fff;
+}
+.iowa-crops-coming-soon-badge {
+  background: var(--clr-text-light);
+  color: #fff;
+}
+
+/* Loading & No Results */
+.iowa-crops-loading-container,
+.iowa-crops-no-results {
+  text-align: center;
+  padding: 4rem 0;
+}
+.iowa-crops-loader {
+  width: 70px;
+  height: 70px;
+  border: 8px solid rgba(52,152,219,0.2);
+  border-top: 8px solid var(--clr-secondary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg) } }
+.iowa-crops-no-results-icon {
+  font-size: 4rem;
+  color: var(--clr-text-light);
+  margin-bottom: 1rem;
+}
+.iowa-crops-reset-btn {
+  padding: 0.6rem 1.4rem;
+  background: var(--clr-secondary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.iowa-crops-reset-btn:hover {
+  background: var(--clr-accent);
+  transform: translateY(-2px);
+}
+
+/* Info Section */
+.iowa-crops-info-section {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  box-shadow: var(--shadow-small);
+  margin-top: 4rem;
+}
+.iowa-crops-info-columns {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+.iowa-crops-info-column h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  position: relative;
+  margin-bottom: 1rem;
+}
+.iowa-crops-info-column h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 60px; height: 4px;
+  background: linear-gradient(to right, var(--clr-secondary), var(--clr-primary));
+  border-radius: 2px;
+}
+.iowa-crops-info-column p {
+  color: var(--clr-text-light);
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+.iowa-crops-stat-item { margin-bottom: 1.5rem; }
+.iowa-crops-stat-number {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--clr-secondary);
+}
+.iowa-crops-stat-label { font-size: 1rem; color: var(--clr-text-light); }
+.iowa-crops-cta-container {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.iowa-crops-info-cta,
+.iowa-crops-back-button {
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.iowa-crops-info-cta {
+  background: linear-gradient(135deg, var(--clr-secondary), var(--clr-primary));
+  color: #fff;
+  box-shadow: var(--shadow-small);
+}
+.iowa-crops-info-cta:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: var(--shadow-large);
+}
+.iowa-crops-back-button { 
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  border: 2px solid var(--clr-text-light);
+}
+.iowa-crops-back-button:hover {
+  background: var(--clr-primary);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-small);
+}
+
+/* Responsive Overrides */
+@media (max-width: 992px) {
+  .iowa-crops-info-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .iowa-crops-hero-section { height: 50vh; }
+  .iowa-crops-search-filter-section { margin: 2rem 0; }
+  .iowa-crops-grid { gap: 1.5rem; }
+}
+@media (max-width: 576px) {
+  .iowa-crops-grid { grid-template-columns: 1fr; }
+  .iowa-crops-search-input { padding-left: 3rem; }
+}
+
+/* Remove default link underline in cards */
+.iowa-crops-card-inner {
+  display: block;        /* ensure it fills the card */
+  text-decoration: none; /* turn off underline */
+  color: inherit;        /* keep your existing text color */
+}

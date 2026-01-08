@@ -1,0 +1,48 @@
+.DS_STORE
+.DS_Store
+/node_modules
+/build
+.env
+/.github
+__pycache__/
+venv
+.venv
+.env
+
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Local development settings
+.env
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# VS Code settings
+.vscode/
+
+# PyCharm settings
+.idea/
+
+# macOS specific files
+.DS_Store
+
+# Model files (if they're large and you don't want to include them)
+# Model/AppleOnlyDataAndModel/apple_disease_model.h5Server/Model/CornOnlyDataAndModel/corn_leaf_disease_model.h5
+Server/Model/models/resnet18.pth

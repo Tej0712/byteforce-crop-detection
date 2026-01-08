@@ -1,0 +1,235 @@
+# Crop Disease Detection System
+
+A machine learning-based system for detecting crop diseases from images and providing treatment recommendations.
+
+## Overview
+
+This project implements an AI-powered application for detecting diseases in crops using computer vision and deep learning. The system uses an ensemble of efficient neural network models to provide accurate disease classification, even under varied field conditions.
+
+### Key Features
+
+- **Multiple Model Support**: Includes ResNet18, MobileNetV2, EfficientNet-B0, and other efficient architectures
+- **Ensemble Prediction**: Combines predictions from multiple models for greater accuracy
+- **Fast Inference**: Optimized for quick predictions, even on devices without GPUs
+- **Treatment Recommendations**: Provides actionable insights for managing detected diseases
+- **RESTful API**: Easy integration with web and mobile applications
+- **React Frontend**: User-friendly interface for uploading images and viewing results
+
+## Directory Structure
+
+```
+Server/
+├── Model/                      # Machine learning model components
+│   ├── models/                 # Trained model files (.pth)
+│   │   ├── resnet18.pth
+│   │   ├── mobilenet.pth
+│   │   ├── efficientnet.pth
+│   │   └── resnet18_classes.json
+│   ├── evaluate.py             # Model evaluation script
+│   ├── loadData.py             # Data loading utilities
+│   ├── main.py                 # CLI entry point for model operations
+│   ├── predict.py              # Prediction logic
+│   └── train.py                # Model training script
+├── app/                        # FastAPI application
+│   ├── routes/                 # API routes
+│   │   └── predict.py          # Prediction endpoint
+│   ├── utils/                  # Utility functions
+│   │   └── image_processing.py # Image preprocessing utilities
+│   └── main.py                 # FastAPI app entry point
+├── api_server.py               # Standalone API server
+├── requirements.txt            # Python dependencies
+└── README.md                   # This file
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.8 or higher
+- PyTorch 1.8 or higher
+- FastAPI
+- Node.js and npm (for frontend)
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd ByteForce
+   ```
+
+2. Install Python dependencies:
+   ```bash
+   cd Server
+   pip install -r requirements.txt
+   ```
+
+3. Setup the dataset:
+   ```
+   ByteForce/Data/processed/
+   ├── 20k_dataset/
+   │   ├── processed_train/
+   │   └── processed_valid/
+   ├── New_plant_disease/
+   │   ├── processed_train/
+   │   └── processed_valid/
+   └── Sorghum Disease Image Dataset/
+       ├── processed_train/
+       └── processed_valid/
+   ```
+
+## Usage
+
+### Training Models
+
+To train a specific model:
+
+```bash
+cd Server/Model
+python main.py train --model mobilenet --epochs 10
+```
+
+To train all supported models:
+
+```bash
+python main.py train --model all --epochs 10
+```
+
+### Evaluating Models
+
+To evaluate model performance:
+
+```bash
+python main.py evaluate
+```
+
+For evaluating a specific model:
+
+```bash
+python main.py evaluate --model resnet18
+```
+
+### Making Predictions
+
+Predict using a single model:
+
+```bash
+python main.py predict --image path/to/image.jpg --model resnet18 --no-ensemble
+```
+
+Predict using ensemble (recommended):
+
+```bash
+python main.py predict --image path/to/image.jpg
+```
+
+### Running the API Server
+
+Start the FastAPI server:
+
+```bash
+cd Server
+python api_server.py
+```
+
+The API will be available at http://localhost:8000
+
+## API Endpoints
+
+### GET /
+
+Health check endpoint.
+
+### GET /models
+
+Lists all available models.
+
+### POST /predict
+
+Predicts crop disease from an uploaded image.
+
+**Parameters:**
+- `file`: The image file (required)
+- `model`: Model name (optional)
+- `ensemble`: Whether to use ensemble prediction (default: true)
+- `ensemble_method`: Ensemble method, either "averaging" or "voting" (default: "averaging")
+- `top_k`: Number of top predictions to return (default: 3)
+
+**Example Response:**
+```json
+{
+  "filename": "corn_leaf.jpg",
+  "ensemble_prediction": [
+    {
+      "rank": 1,
+      "class_name": "Common_Rust",
+      "probability": 0.923,
+      "confidence": "92.30%"
+    },
+    ...
+  ],
+  "treatment": {
+    "treatment": "Apply fungicide with active ingredients like azoxystrobin...",
+    "prevention": [
+      "Plant resistant varieties",
+      "Rotate crops",
+      ...
+    ]
+  }
+}
+```
+
+## Model Details
+
+### Supported Architectures
+
+- **ResNet18**: Good balance of accuracy and efficiency
+- **MobileNetV2**: Optimized for mobile and edge devices
+- **EfficientNet-B0**: State-of-the-art accuracy/efficiency trade-off
+- **MobileNetV3**: Latest optimized mobile architecture
+- **ShuffleNet**: Ultra-lightweight architecture
+
+### Ensemble Methods
+
+- **Averaging**: Takes the average of probabilities across all models
+- **Voting**: Uses majority voting with probability weighting
+
+## Performance
+
+Model accuracy varies depending on the dataset, but ensemble methods typically achieve 5-10% higher accuracy than individual models. On our test set:
+
+- ResNet18: ~75% accuracy
+- MobileNetV2: ~72% accuracy
+- EfficientNet-B0: ~78% accuracy
+- Ensemble (averaging): ~82% accuracy
+
+## Troubleshooting
+
+### Common Issues
+
+- **Model loading fails**: Ensure model files exist in the `Model/models/` directory
+- **CUDA out of memory**: Reduce batch size or use a smaller model
+- **API errors**: Check logs for details, ensure all dependencies are installed
+
+### Logs
+
+Logs are written to console by default. For more detailed logs, check:
+
+- `training.log`: Training progress
+- `prediction.log`: Prediction details
+- FastAPI logs in the console
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgements
+
+- [PyTorch](https://pytorch.org/) for deep learning framework
+- [FastAPI](https://fastapi.tiangolo.com/) for API server
+- [PlantVillage Dataset](https://plantvillage.psu.edu/) for crop disease images
+- [React](https://reactjs.org/) for frontend framework

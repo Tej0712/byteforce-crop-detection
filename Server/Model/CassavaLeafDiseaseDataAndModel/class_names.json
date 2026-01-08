@@ -1,0 +1,22 @@
+{
+    "cbb": {
+        "id": "0",
+        "name": "Cassava Bacterial Blight (CBB)"
+    },
+    "cbsd": {
+        "id": "1",
+        "name": "Cassava Brown Streak Disease (CBSD)"
+    },
+    "cgm": {
+        "id": "2",
+        "name": "Cassava Green Mottle (CGM)"
+    },
+    "cmd": {
+        "id": "3",
+        "name": "Cassava Mosaic Disease (CMD)"
+    },
+    "healthy": {
+        "id": "4",
+        "name": "Healthy"
+    }
+}

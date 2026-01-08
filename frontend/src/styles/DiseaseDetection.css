@@ -1,0 +1,286 @@
+.disease-detection-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  color: #28a745;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #6c757d;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #495057;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover:not(.active):not(:disabled) {
+  background-color: #f8f9fa;
+  color: #28a745;
+}
+
+.tab-btn.active {
+  color: #28a745;
+  border-bottom-color: #28a745;
+}
+
+.tab-btn:disabled {
+  color: #adb5bd;
+  cursor: not-allowed;
+}
+
+.tab-content {
+  min-height: 400px;
+}
+
+.detection-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.upload-section {
+  flex: 1;
+  min-width: 300px;
+}
+
+.results-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 80vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.results-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex-grow: 1;
+  box-sizing: border-box;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.secondary-btn {
+  padding: 6px 12px;
+  font-size: 14px;
+  background-color: white;
+  border: 1px solid #28a745;
+  border-radius: 4px;
+  color: #28a745;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+  background-color: #f8f9fa;
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.analysis-results-charts {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.panel {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #343a40;
+  font-size: 20px;
+}
+
+.tips-panel {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.tips-panel h3 {
+  margin-top: 0;
+  color: #495057;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.tips-panel ul {
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+.tips-panel li {
+  margin-bottom: 8px;
+  color: #6c757d;
+}
+
+.disclaimer {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 10px 15px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #856404;
+}
+
+.info-section {
+  margin-top: 40px;
+}
+
+.info-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #343a40;
+}
+
+.info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.info-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  flex: 1;
+  min-width: 250px;
+  max-width: 350px;
+}
+
+.info-card h3 {
+  color: #28a745;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.info-card p {
+  margin: 0;
+  color: #6c757d;
+  line-height: 1.5;
+}
+
+/* Responsive for mobile screens */
+@media (max-width: 768px) {
+  .tabs {
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 8px 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .detection-content {
+    flex-direction: column;
+  }
+
+  .info-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .info-card {
+    width: 100%;
+    max-width: none;
+  }
+
+  .analysis-results-charts {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .action-buttons {
+    flex-wrap: wrap;
+  }
+}
+
+/* Add to your DiseaseDetection.css file */
+.results-content {
+  width: 100%;
+}
+
+.results-wrapper {
+  width: 100%;
+}
+
+/* Ensure the AnalysisResults component takes full width */
+.analysis-results-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 20px 0;
+  padding: 20px;
+}
+
+/* Make charts container adapt to full width */
+.charts-container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.chart-wrapper {
+  flex: 1;
+  min-width: 0; /* This allows chart to shrink below min-content if needed */
+}
+
+/* Style for action buttons to align with the full width layout */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  width: 100%;
+}
